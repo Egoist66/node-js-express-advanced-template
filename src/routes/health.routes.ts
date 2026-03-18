@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import { healthController } from '../controllers';
+import { HealthController } from '../controllers';
 
 const router = Router();
 
-router.get('/', healthController.getHealth);
-router.get('/ping', healthController.getPing);
+router.get('/', HealthController.getHealth);
+router.get('/ping', HealthController.getPing);
 
 export default router;

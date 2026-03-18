@@ -1,16 +1,15 @@
 import type { Request, Response } from 'express';
-import { healthService } from '../services';
+import { HealthService } from '../services';
 import { ApiResponse, catchAsync } from '../utils';
 
 export class HealthController {
-  getHealth = catchAsync(async (_req: Request, res: Response) => {
-    const health = healthService.getHealth();
+  static getHealth = catchAsync(async (_req: Request, res: Response) => {
+    const health = HealthService.getHealth();
     return ApiResponse.success(res, health, 'Service is healthy');
   });
 
-  getPing = catchAsync(async (_req: Request, res: Response) => {
+  static getPing = catchAsync(async (_req: Request, res: Response) => {
     return ApiResponse.success(res, { pong: true }, 'pong');
   });
 }
 
-export const healthController = new HealthController();

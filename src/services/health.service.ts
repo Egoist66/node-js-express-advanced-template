@@ -12,7 +12,7 @@ interface HealthStatus {
 }
 
 export class HealthService {
-  getHealth(): HealthStatus {
+  static getHealth(): HealthStatus {
     const memoryUsage = process.memoryUsage();
 
     return {
@@ -30,4 +30,3 @@ export class HealthService {
   }
 }
 
-export const healthService = new HealthService();

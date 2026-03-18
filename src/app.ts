@@ -1,4 +1,4 @@
-import express, { type Application } from 'express';
+import express, { type Application, type RequestHandler } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
@@ -12,7 +12,7 @@ import routes from './routes';
 const app: Application = express();
 
 app.use(helmet());
-app.use(hpp());
+app.use(hpp() as unknown as RequestHandler);
 
 app.use(
   cors({
@@ -37,7 +37,7 @@ const limiter = rateLimit({
 });
 app.use(limiter);
 
-app.use(compression());
+app.use(compression() as unknown as RequestHandler);
 app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true, limit: '10kb' }));
 
